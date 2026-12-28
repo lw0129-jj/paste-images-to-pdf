@@ -1,0 +1,16 @@
+Image Toolbox｜图片工具箱 v1.0.0
+
+Contents / 内含：
+1. Chrome / Edge Click Copy extension / 点击复制扩展
+2. Images to PDF online / 图片合成 PDF 在线版
+3. Long Screenshot PDF / 长图分页与高清 PDF
+
+Use / 使用：双击 index.html / Double-click index.html。
+Install / 安装：打开 chrome://extensions 或 edge://extensions，开启开发者模式，选择 extension 文件夹加载。
+
+Long Screenshot and extension are local. Images to PDF is online.
+长图分页和插件在本地运行，图片合成 PDF 使用在线页面：
+https://jj-images-to-pdf.netlify.app
+
+Images to PDF needs an internet connection / 图片合成 PDF 需要网络连接。
+Deliver the whole folder as a ZIP / 请把整个文件夹压缩成 ZIP 交付。
