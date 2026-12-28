@@ -1,30 +1,53 @@
 # Image Toolbox｜图片工具箱
 
-一个可直接交付给客户的双语工具包。 A bilingual toolkit ready to deliver:
+**A small, practical image toolkit for Chrome and Edge.**  
+适用于 Chrome 和 Edge 的轻量图片工具箱。
 
-- `index.html`：双语统一入口 / bilingual home page
-- Images to PDF：opens `https://jj-images-to-pdf.netlify.app`
-- `tools/long-screenshot-pdf.html`：long screenshot splitting and HD PDF export / 长图分页与高清 PDF
-- `extension/`：Chrome / Microsoft Edge Manifest V3 click-copy extension / 点击复制插件
+## Live demo / 在线演示
 
-## 使用 / Use
+**[Open Images to PDF](https://jj-images-to-pdf.netlify.app)**
 
-双击 `index.html` / Double-click `index.html`. 长图分页和插件在本地运行；图片合成 PDF 会打开 Netlify 在线页面。
+## Features / 功能
 
-## 安装插件 / Install extension
+- **Click Copy** — click a web image to copy it as PNG.  
+  **点图复制**：点击网页图片，直接复制为 PNG。
+- **Images to PDF** — paste, sort and export up to 600 images.  
+  **图片合成 PDF**：粘贴、排序并导出最多 600 张图片。
+- **Long Screenshot PDF** — smart or manual splitting with original pixels.  
+  **长图分页 PDF**：智能或手动切割，保留原图像素。
+- Local processing for the long screenshot tool and browser extension.  
+  长图工具和浏览器插件在本地运行。
+- No account and no API key required.  
+  不需要注册账号或 API Key。
+
+## Quick start / 快速开始
+
+1. Double-click `index.html` to open the bilingual toolbox.  
+   双击 `index.html` 打开双语工具箱。
+2. Use Images to PDF from the live demo link.  
+   图片合成 PDF 通过在线演示链接使用。
+3. Open the Long Screenshot tab for local HD PDF splitting.  
+   长图分页在工具箱中本地运行。
+
+## Install Click Copy / 安装点图复制
 
 1. Open `chrome://extensions` in Chrome or `edge://extensions` in Edge.
-2. Turn on Developer mode / 打开“开发者模式”。
-3. Click “Load unpacked” / 点击“加载已解压的扩展程序”。
-4. Select the `extension` folder / 选择 `extension` 文件夹。
-5. Click a normal web image to copy it / 打开普通网页点击图片即可复制。
+2. Turn on **Developer mode / 开发者模式**.
+3. Click **Load unpacked / 加载已解压的扩展程序**.
+4. Select the `extension` folder.
+5. Open a normal web page and click an image to copy it.
 
-浏览器商店页面、浏览器设置页面等受保护页面不允许扩展运行，这是浏览器本身的限制。
+Protected browser pages may block extensions.  
+浏览器设置页、商店页等受保护页面可能不允许扩展运行。
 
-## 交付 / Delivery
+## Why this project? / 为什么收藏
 
-请把整个 `ImageToolbox` 文件夹压缩成 ZIP / Zip the whole `ImageToolbox` folder. 不要只发送 `index.html` 或某个脚本文件 / Do not send only one file.
+If this toolkit saves you time, please give the repository a Star.  
+如果这个工具帮你节省了时间，欢迎给仓库点一个 Star。
 
-图片合成 PDF 地址：`https://jj-images-to-pdf.netlify.app`
+## Delivery / 交付
+
+Zip the whole `ImageToolbox` folder. Do not send only one HTML or JS file.  
+请把整个 `ImageToolbox` 文件夹压缩后交付，不要只发送单个文件。
 
 Version / 版本：v1.0.0
