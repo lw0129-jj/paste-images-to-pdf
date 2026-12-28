@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123d31">
+  <title>Image Toolbox｜图片工具箱</title>
+  <style>
+    :root{--ink:#102b24;--muted:#6b8179;--green:#176750;--green2:#0e4c3b;--soft:#e8f3ed;--line:#dbe8e1;--bg:#f3f7f4;--white:#fff;--gold:#e9b949}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+    button{font:inherit;cursor:pointer}.top{background:linear-gradient(135deg,#0d4536,#197457);color:#fff;padding:18px max(20px,calc((100vw - 1120px)/2));display:flex;justify-content:space-between;align-items:center;gap:20px}.brand{display:flex;align-items:center;gap:12px}.mark{width:44px;height:44px;border-radius:14px;background:#dff5e9;color:var(--green2);display:grid;place-items:center;font-size:23px;font-weight:800;box-shadow:0 7px 20px #092b2048}.brand h1{font-size:19px;margin:0}.brand p{font-size:12px;opacity:.78;margin:2px 0 0}.privacy{font-size:12px;opacity:.85;white-space:nowrap}.wrap{max-width:1120px;margin:auto;padding:28px 20px 46px}.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:center;margin-bottom:24px}.hero h2{font-size:31px;line-height:1.25;margin:0 0 10px;letter-spacing:-.03em}.hero p{color:var(--muted);margin:0;max-width:570px}.hero-art{background:linear-gradient(145deg,#e5f3eb,#fff);border:1px solid var(--line);border-radius:24px;padding:20px;min-height:150px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;align-items:end}.art-card{background:#fff;border:1px solid #d7e8de;border-radius:14px;padding:10px;box-shadow:0 9px 20px #285b4312}.art-card span{display:block;font-size:25px;color:var(--green);line-height:1}.art-card strong{display:block;font-size:12px;margin-top:7px}.art-card small{display:block;color:var(--muted);font-size:10px;margin-top:2px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.tab{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:12px;padding:9px 15px;font-weight:700}.tab.active{background:var(--green);color:#fff;border-color:var(--green)}.panel{display:none}.panel.active{display:block}.card{background:var(--white);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 5px 18px #183a2a0a}.tool-head{display:flex;justify-content:space-between;align-items:start;gap:20px;margin-bottom:18px}.tool-head h3{font-size:20px;margin:0 0 4px}.tool-head p{color:var(--muted);margin:0}.pill{background:var(--soft);color:var(--green2);border-radius:99px;padding:5px 10px;font-size:11px;white-space:nowrap}.iframe-wrap{height:min(780px,calc(100vh - 210px));min-height:560px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff}.iframe-wrap iframe{width:100%;height:100%;border:0;display:block}.features{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:16px}.feature{border:1px solid var(--line);border-radius:14px;background:#fbfdfb;padding:14px}.feature b{display:block;margin-bottom:4px}.feature span{font-size:12px;color:var(--muted)}.guide{display:grid;grid-template-columns:1fr 1fr;gap:18px}.guide section{background:#fbfdfb;border:1px solid var(--line);border-radius:15px;padding:17px}.guide h4{margin:0 0 8px;font-size:15px}.guide ol,.guide ul{margin:7px 0 0;padding-left:21px;color:var(--muted)}.guide li{padding:2px 0}.install{display:grid;grid-template-columns:1.1fr .9fr;gap:20px;align-items:start}.download-box{background:linear-gradient(145deg,#f1f9f4,#fff);border:1px solid #cde2d4;border-radius:16px;padding:17px}.download-box h4{margin:0 0 6px}.download-box p{margin:0;color:var(--muted);font-size:12px}.badge{display:inline-block;background:#fff2cf;color:#74530c;padding:3px 8px;border-radius:99px;font-size:11px;margin-bottom:9px}.footer{text-align:center;color:var(--muted);font-size:11px;margin-top:20px}.back{display:inline-block;color:var(--green);font-weight:700;text-decoration:none;margin-bottom:12px}
+    @media(max-width:760px){.top{padding:14px 16px}.privacy{display:none}.wrap{padding:20px 12px 35px}.hero{display:block}.hero h2{font-size:25px}.hero-art{margin-top:17px;min-height:125px}.card{padding:14px;border-radius:16px}.tool-head{display:block}.pill{display:inline-block;margin-top:9px}.iframe-wrap{height:calc(100vh - 250px);min-height:520px}.features,.guide,.install{grid-template-columns:1fr}.tab{flex:1;padding:8px 6px;font-size:12px}.brand h1{font-size:16px}}
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><div class="mark">▤</div><div><h1>Image Toolbox｜图片工具箱</h1><p>Image Copy · Images to PDF · Long Screenshot / 图片复制 · 图片合成 PDF · 长图分页</p></div></div>
+    <div class="privacy">◉ Local tools · PDF online / 本地工具 · PDF 在线打开</div>
+  </header>
+  <main class="wrap">
+    <section class="hero">
+      <div><h2>One simple workflow for your images.<br>让图片处理更顺手。</h2><p>A compact image toolbox for collecting web images, organizing chat screenshots and printing long images. Works with Chrome and Edge.<br>适合网页配图收集、聊天图片归档和长截图打印，支持 Chrome 与 Edge。</p></div>
+      <div class="hero-art"><div class="art-card"><span>⌘</span><strong>Click Copy / 点图复制</strong><small>Copy web images / 网页图片一键复制</small></div><div class="art-card"><span>▤</span><strong>Images to PDF / 图片合 PDF</strong><small>Sort and export / 排序后导出</small></div><div class="art-card"><span>↕</span><strong>Long Screenshot / 长图分页</strong><small>Smart split / 智能切割</small></div></div>
+    </section>
+    <nav class="tabs" aria-label="工具导航">
+      <button class="tab active" data-panel="home">Home / 首页</button>
+      <button class="tab" data-panel="images">Images to PDF / 图片合成 PDF</button>
+      <button class="tab" data-panel="long">Long Screenshot / 长图分页</button>
+      <button class="tab" data-panel="extension">Chrome / Edge Extension / 插件</button>
+    </nav>
+    <section class="panel active" id="panel-home">
+      <div class="card">
+        <div class="tool-head"><div><h3>Three tools, one entry / 三个功能，一个入口</h3><p>Open a tool below or deliver this folder to customers.<br>可以直接打开工具，也可以把整个文件夹交付给客户。</p></div><span class="pill">No account / 无账号</span></div>
+        <div class="features"><div class="feature"><b>Click Copy / 点图复制</b><span>Click a web image to copy it as PNG after installing the extension.<br>安装扩展后，点击网页图片即可复制为 PNG。</span></div><div class="feature"><b>Images to PDF / 图片合成 PDF</b><span>Open your Netlify page to paste, sort and export images.<br>打开你的 Netlify 页面，粘贴、排序并导出 PDF。</span></div><div class="feature"><b>HD Long Screenshot / 高清长图分页</b><span>Smart or manual splitting for clean printing.<br>支持智能或手动切割，适合打印。</span></div></div>
+        <div class="guide" style="margin-top:18px"><section><h4>How to use / 使用顺序</h4><ol><li>Install the Chrome / Edge extension to collect images.<br>安装插件收集网页图片。</li><li>Open Images to PDF to make one PDF.<br>打开图片合成 PDF。</li><li>Use Long Screenshot for chat screenshots.<br>用长图分页处理聊天长图。</li></ol></section><section><h4>Highlights / 产品卖点</h4><ul><li>Long screenshot and extension run locally.<br>长图分页和插件在本地运行。</li><li>Images to PDF uses your Netlify tool.<br>图片合成 PDF 使用你的 Netlify 工具。</li><li>No account; works on Windows, macOS and Linux.<br>不用注册，Windows、macOS、Linux 都能使用。</li></ul></section></div>
+      </div>
+    </section>
+    <section class="panel" id="panel-images">
+      <div class="card"><div class="tool-head"><div><h3>Images to PDF / 图片合成 PDF</h3><p>Paste, sort and export your images online.<br>在线粘贴、排序并导出图片。</p></div><span class="pill">Netlify Online / 在线版</span></div><div style="padding:34px 20px;text-align:center;background:linear-gradient(145deg,#f1f9f4,#fff);border:1px solid var(--line);border-radius:16px"><div style="font-size:42px;color:var(--green);line-height:1">▤</div><h4 style="font-size:18px;margin:12px 0 5px">Images to PDF / 图片合成 PDF</h4><p style="color:var(--muted);margin:0 auto 18px;max-width:480px">Your Netlify online tool is ready.<br>你的 Netlify 在线工具已经准备好了。</p><a href="https://jj-images-to-pdf.netlify.app" target="_blank" rel="noopener" style="display:inline-block;background:var(--green);color:#fff;text-decoration:none;border-radius:11px;padding:11px 22px;font-weight:700">Open Tool / 打开工具 ↗</a></div></div>
+    </section>
+    <section class="panel" id="panel-long">
+      <div class="card"><div class="tool-head"><div><h3>Long Screenshot PDF / 长图分页 PDF</h3><p>Smart or manual page breaks with original pixels.<br>智能或手动分页，保留原图像素。</p></div><span class="pill">Local · HD / 本地 · 高清</span></div><div class="iframe-wrap"><iframe src="tools/long-screenshot-pdf.html" title="Long Screenshot PDF / 长图分页 PDF"></iframe></div></div>
+    </section>
+    <section class="panel" id="panel-extension">
+      <div class="card"><div class="tool-head"><div><h3>Click Copy / 点图复制</h3><p>Install the extension from the <code>extension</code> folder.<br>从 <code>extension</code> 文件夹安装浏览器扩展。</p></div><span class="pill">Manifest V3</span></div><div class="install"><div><h4>Install / 安装方法</h4><ol><li>Unzip the product and keep the <code>extension</code> folder.<br>解压并保留整个 <code>extension</code> 文件夹。</li><li>Open <code>chrome://extensions</code> or <code>edge://extensions</code>.<br>打开 Chrome 或 Edge 的扩展页面。</li><li>Turn on Developer mode.<br>打开“开发者模式”。</li><li>Choose “Load unpacked” and select <code>extension</code>.<br>点击“加载已解压的扩展程序”。</li><li>Click a web image to copy it; click the extension icon to pause.<br>点击网页图片即可复制，点击扩展图标可暂停。</li></ol><p style="color:var(--muted);font-size:12px">Protected browser pages may block extensions.<br>浏览器受保护页面可能不允许扩展运行。</p></div><div class="download-box"><span class="badge">Delivery / 交付建议</span><h4>Send the whole folder / 发送整个文件夹</h4><p>Open <code>index.html</code> after unzipping. Do not send only one JS file.<br>解压后打开 <code>index.html</code>，不要只发送某一个 JS 文件。</p></div></div></div>
+    </section>
+    <div class="footer">Image Toolbox｜图片工具箱 · v1.0.0</div>
+  </main>
+  <script>
+    const tabs=[...document.querySelectorAll('.tab')];
+    const panels=[...document.querySelectorAll('.panel')];
+    function openPanel(name){tabs.forEach(x=>x.classList.toggle('active',x.dataset.panel===name));panels.forEach(x=>x.classList.toggle('active',x.id==='panel-'+name));history.replaceState(null,'','#'+name)}
+    tabs.forEach(tab=>tab.addEventListener('click',()=>openPanel(tab.dataset.panel)));
+    const initial=location.hash.slice(1);if(['home','images','long','extension'].includes(initial))openPanel(initial);
+  </script>
+</body>
+</html>
