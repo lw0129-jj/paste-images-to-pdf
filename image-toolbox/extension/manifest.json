@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "Image Toolbox · Click Copy",
+  "version": "1.0.0",
+  "description": "Image Toolbox extension for Chrome and Microsoft Edge. Click a web image to copy it. / Chrome 和 Edge 点击网页图片复制。",
+  "permissions": ["storage", "clipboardWrite"],
+  "host_permissions": ["<all_urls>"],
+  "background": {"service_worker": "background.js"},
+  "action": {"default_title": "Click Copy ON/OFF / 点图复制开关"},
+  "content_scripts": [{"matches": ["http://*/*", "https://*/*"], "js": ["content.js"], "run_at": "document_start", "all_frames": true}]
+}
