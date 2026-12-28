@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -13,7 +13,7 @@
 </head>
 <body>
 <div style="max-width:1220px;margin:12px auto 0;padding:0 20px;font:12px/1.5 -apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif"><a href="../index.html#long" style="color:#176750;text-decoration:none;font-weight:700">← 返回小绿工具箱</a></div>
-<header><div class="brand"><div class="logo">▤</div><div><h1 data-en="Long Screenshot · HD PDF">长截图 · 高清 PDF</h1><p class="subtitle" data-en="Original pixels · Smart splitting · On-device">原图保真 · 智能分割 · 本地处理</p></div></div><div class="header-tools"><div class="private" data-en="◉ Private, on-device">◉ 不上传图片</div><select id="language" aria-label="Language / 语言"><option value="zh">简体中文</option><option value="en">English</option><option value="both">中英双语 / Both</option></select></div></header>
+<header><div class="brand"><div class="logo">▤</div><div><h1 data-en="Long Screenshot · HD PDF">长截图 · 高清 PDF</h1><p class="subtitle" data-en="Original pixels · Smart splitting · On-device">原图保真 · 智能分割 · 本地处理</p></div></div><div class="header-tools"><div class="private" data-en="◉ Private, on-device">◉ 不上传图片</div><select id="language" aria-label="Language / 语言"><option value="en">English</option><option value="zh">简体中文</option><option value="both">中英双语 / Both</option></select></div></header>
 <main class="layout">
 <aside class="side">
 <section class="card upload-card">
@@ -52,7 +52,7 @@
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
-const state={files:[],active:0,seg:0,busy:false,counter:0,lang:'zh'};
+const state={files:[],active:0,seg:0,busy:false,counter:0,lang:'en'};
 try{const saved=localStorage.getItem('longshot-language');if(['zh','en','both'].includes(saved))state.lang=saved;}catch(e){}
 const tr=(zh,en)=>state.lang==='en'?en:state.lang==='both'?zh+' / '+en:zh;
 const defaultName=()=>state.lang==='en'?'HD-Screenshot':'高清长截图';
