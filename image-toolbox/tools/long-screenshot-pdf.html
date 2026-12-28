@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>长截图 · 高清 PDF 工具</title>
+<style>
+:root{--bg:#f2f5f2;--panel:#fff;--ink:#173129;--muted:#64776e;--line:#e0e8e2;--brand:#176750;--soft:#e8f3ed;--red:#a33f39}
+*{box-sizing:border-box}[hidden]{display:none!important}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:var(--ink);font-size:14px}button,input,select{font:inherit}button,label[for=fileInput]{cursor:pointer;-webkit-tap-highlight-color:transparent}button:disabled{opacity:.48;cursor:not-allowed}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #78b7a0;outline-offset:2px}header{background:var(--panel);border-bottom:1px solid var(--line);padding:17px max(19px,calc((100vw - 1180px)/2));display:flex;align-items:center;justify-content:space-between;gap:15px}.brand{display:flex;align-items:center;gap:11px}.logo{width:38px;height:38px;background:var(--brand);color:white;border-radius:11px;display:grid;place-items:center;font-size:23px;font-weight:bold}h1{font-size:17px;margin:0;font-weight:700;letter-spacing:.01em}.subtitle{margin:3px 0 0;font-size:12px;color:var(--muted)}.private{font-size:12px;color:var(--muted);white-space:nowrap}.layout{max-width:1220px;margin:auto;padding:24px 20px 40px;display:grid;grid-template-columns:340px minmax(0,1fr);gap:18px;align-items:start}.side,.work{display:flex;flex-direction:column;gap:15px}.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 3px 8px #102f1910}.card h2{font-size:15px;letter-spacing:.01em;margin:0 0 12px}.import{border:1.5px dashed #9cbda9;background:#f7fbf8;border-radius:14px;padding:19px 11px;text-align:center;display:block}.import:hover,.import.drag{background:var(--soft);border-color:var(--brand)}.import .plus{font-size:26px;line-height:1;color:var(--brand)}.import strong{display:block;margin:8px 0 4px}.muted,.help{font-size:12px;line-height:1.55;color:var(--muted)}.help{margin:7px 0 0}.filelist{margin-top:11px;display:grid;gap:6px}.filerow{display:flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:10px;padding:7px 6px 7px 8px;min-width:0}.filerow.active{background:var(--soft);border-color:#a5c8b4}.filename{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;flex:1;text-align:left;background:none;border:0;color:var(--ink);padding:4px 0}.filename small{display:block;color:var(--muted);font-size:10px;margin-top:2px}.smallbtn{border:0;background:transparent;color:var(--muted);padding:5px;min-width:24px;min-height:28px;border-radius:6px}.smallbtn:hover{background:#e3ece6;color:var(--ink)}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.field{margin-top:12px}.field label,.field-title{display:block;font-size:12px;font-weight:650;margin:0 0 6px;color:#405e50}select,input[type=number],input[type=text]{width:100%;border:1px solid var(--line);border-radius:9px;padding:10px;background:#fafcfb;color:var(--ink);min-width:0;outline:none}.two{display:grid;grid-template-columns:1fr 1fr;gap:9px}button{border:1px solid var(--line);background:white;border-radius:10px;padding:10px 12px;font-weight:600;color:var(--ink)}button:hover:not(:disabled){filter:brightness(.97)}.primary{background:var(--brand);color:white;border-color:var(--brand)}.secondary{background:var(--soft);border-color:#c6ded0;color:var(--brand)}.full{width:100%}.danger{color:var(--red)}.checks{display:flex;gap:7px;align-items:flex-start;margin-top:12px;font-size:12px;color:var(--muted);line-height:1.5}input[type=checkbox],input[type=range]{accent-color:var(--brand)}input[type=range]{width:100%;margin:6px 0}.range-label{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}.worktop{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}.worktop h2{margin:0}.stats{font-size:12px;color:var(--muted);text-align:right}.preview-frame{height:min(70vh,800px);min-height:340px;background:#e3ebe5;border:1px solid #d8e4dc;border-radius:13px;overflow:auto;position:relative;overscroll-behavior:contain;padding:18px 16px;scrollbar-color:#b5c9bc transparent}.empty{position:absolute;inset:20px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;color:var(--muted);gap:12px}.empty-graphic{height:115px;width:68px;border:1px solid #acc6b6;border-radius:13px;background:#f9fcfa;padding:14px 10px;display:flex;flex-direction:column;gap:8px;box-shadow:0 10px 23px #315e3b15}.empty-graphic span{height:6px;background:#d6e7db;border-radius:5px}.empty-graphic span:nth-child(3){border-top:2px dashed #278061;background:none;height:2px;margin:3px -9px}.sheet{position:relative;width:min(100%,520px);margin:0 auto;background:#fff;box-shadow:0 4px 12px #0d261c22;line-height:0;cursor:crosshair;touch-action:pan-y}.sheet img{width:100%;height:auto;display:block;user-select:none;-webkit-user-drag:none}.cut{position:absolute;left:0;right:0;height:0;border-top:2px dashed #17a171;z-index:2;pointer-events:none}.cut button{pointer-events:auto;position:absolute;right:-7px;top:-13px;border:0;border-radius:20px;padding:4px 8px;background:#177858;color:white;font-size:11px;line-height:17px;box-shadow:0 2px 10px #073b2740;white-space:nowrap}.zone{position:absolute;left:5px;top:5px;padding:5px 9px;border-radius:20px;background:#1b322dd6;color:white;line-height:1;font-size:11px;pointer-events:none;z-index:1}.cut[data-active="true"]{border-color:#f1a528}.cut[data-active="true"] button{background:#9b610c}.listgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;max-height:240px;overflow:auto}.seg{border:1px solid var(--line);border-radius:10px;background:#fafcfb;padding:9px;text-align:left;font-size:12px;line-height:1.4}.seg.active{border-color:#6dab8f;background:#e6f3ec}.seg span{font-size:11px;color:var(--muted);display:block;margin-top:4px}.status{margin:12px 0 0;font-size:12px;color:var(--muted);line-height:1.5;min-height:18px}.status.error{color:var(--red)}progress{width:100%;height:8px;accent-color:var(--brand);margin-top:10px;display:block}progress[hidden]{display:none}footer{max-width:1220px;margin:0 auto 25px;padding:0 20px;color:var(--muted);font-size:12px;line-height:1.6}.sticky-export{position:sticky;top:10px}.show-mobile{display:none}@media(max-width:760px){header{padding:13px 16px}.private{font-size:10px}.layout{display:flex;flex-direction:column;padding:13px 10px 20px;gap:12px}.side,.work{display:contents}.card{width:100%;border-radius:14px;padding:13px}.upload-card{order:1}.settings-card{order:2}.preview-card{order:3}.pieces-card{order:4}.export-card{order:5;position:static}.preview-frame{padding:12px 10px;height:65vh;min-height:280px}.show-mobile{display:inline}.listgrid{grid-template-columns:repeat(2,1fr)}.status{min-height:0}.logo{width:34px;height:34px}h1{font-size:16px}.subtitle{font-size:11px}}
+.header-tools{display:flex;align-items:center;gap:10px}.header-tools select{width:auto;max-width:160px;padding:7px 9px;background:#f7fbf8;font-size:12px;font-weight:650}.brand>div:last-child{min-width:0}.logo{flex-shrink:0}.dual-copy{white-space:pre-line}.field label{line-height:1.45}.listgrid .seg{overflow-wrap:anywhere}.field select{overflow:hidden;text-overflow:ellipsis}.row button{min-width:0}html[data-language="both"] .header-tools .private{display:none}html[data-language="both"] .subtitle{max-width:310px;line-height:1.45}html[data-language="both"] .row button{font-size:12px}html[data-language="both"] .range-label{gap:8px}html[data-language="both"] #sharpVal{float:none!important;display:block;margin-top:4px}html[data-language="both"] .stats{max-width:46%}@media(max-width:760px){.header-tools{gap:5px;flex-direction:column;align-items:flex-end}.header-tools select{max-width:126px;font-size:11px}.header-tools .private{white-space:normal;text-align:right}.brand{gap:8px}header{gap:6px}.header-tools{flex-shrink:0}html[data-language="both"] h1{font-size:14px}html[data-language="both"] .subtitle{font-size:10px}}
+</style>
+</head>
+<body>
+<div style="max-width:1220px;margin:12px auto 0;padding:0 20px;font:12px/1.5 -apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif"><a href="../index.html#long" style="color:#176750;text-decoration:none;font-weight:700">← 返回小绿工具箱</a></div>
+<header><div class="brand"><div class="logo">▤</div><div><h1 data-en="Long Screenshot · HD PDF">长截图 · 高清 PDF</h1><p class="subtitle" data-en="Original pixels · Smart splitting · On-device">原图保真 · 智能分割 · 本地处理</p></div></div><div class="header-tools"><div class="private" data-en="◉ Private, on-device">◉ 不上传图片</div><select id="language" aria-label="Language / 语言"><option value="zh">简体中文</option><option value="en">English</option><option value="both">中英双语 / Both</option></select></div></header>
+<main class="layout">
+<aside class="side">
+<section class="card upload-card">
+<h2 data-en="Import images">导入图片</h2>
+<label id="drop" class="import" for="fileInput"><div class="plus">＋</div><strong data-en="Select or drop long screenshots">点击选择 / 拖放长截图</strong><span class="muted" data-en="Multiple PNG, JPG, WebP and other images">支持多张 PNG、JPG、WebP 等图片</span></label>
+<input id="fileInput" type="file" accept="image/*" multiple hidden>
+<div id="filelist" class="filelist"></div>
+</section>
+<section class="card settings-card">
+<h2 data-en="Clarity &amp; splitting">清晰度与分割</h2>
+<div class="field"><label for="mode" data-en="PDF page layout">PDF 页面方式</label><select id="mode"><option value="a4" data-en="A4 pages (read and print)">A4 分页（适合阅读和打印）</option><option value="original" data-en="Fit each segment (no margins)">按切割尺寸（无白边）</option><option value="long" data-en="Full-length image (no planned breaks)">整张长图（不主动分页）</option></select></div>
+<div class="two"><div class="field"><label for="ratio" data-en="Split height">分割高度</label><select id="ratio"><option value="a4" data-en="Auto (A4 ratio)">自动（A4 比例）</option><option value="screen" data-en="Phone screen ratio">手机屏幕比例</option><option value="custom" data-en="Custom pixels">自定义像素</option></select></div><div class="field"><label for="height" data-en="Custom height (px)">自定义高度 px</label><input id="height" type="number" min="100" max="30000" value="2400" disabled></div></div>
+<label class="checks"><input type="checkbox" id="smart" checked><span data-en="Smart splits: prefer low-detail gaps between text">智能避开文字密集区域，尽量在空白处切割</span></label>
+<div class="row" style="margin-top:12px"><button class="secondary" id="auto" style="flex:1" disabled data-en="Auto split">自动分割</button><button id="clear" style="flex:1" disabled data-en="Clear cut lines">清除切割线</button></div>
+<div class="field"><label for="sharp"><span data-en="Sharpness">清晰增强</span> <span id="sharpVal" style="float:right;font-weight:500">原图</span></label><input id="sharp" type="range" value="0" min="0" max="70" step="10"><div class="range-label"><span data-en="Original">保留原图</span><span data-en="Sharper edges">增强边缘</span></div><p class="help" data-en="No downsampling or sharpening by default. Sharpening cannot recover missing detail.">默认不缩小像素、不锐化。模糊原图不能恢复不存在的细节。</p></div>
+</section>
+<section class="card export-card sticky-export">
+<h2 data-en="Export">导出</h2>
+<div class="field"><label for="outname" data-en="File name">文件名</label><input id="outname" type="text" value="高清长截图" maxlength="100"></div>
+<div class="field"><label for="quality" data-en="PDF image encoding">PDF 图片编码</label><select id="quality"><option value="lossless" data-en="Lossless (preserve text details)">无损（优先保留文字细节）</option><option value="jpeg" data-en="High-quality JPEG (smaller file)">高质量 JPEG（较小体积）</option></select></div>
+<button class="primary full" id="pdf" style="margin-top:13px" disabled data-en="Export HD PDF">导出高清 PDF</button>
+<button class="full" id="png" style="margin-top:8px" disabled data-en="Export selected segment as PNG">导出选中分段 PNG</button>
+<progress id="progress" value="0" max="100" hidden></progress><div id="status" class="status" role="status" aria-live="polite"></div>
+</section>
+</aside>
+<div class="work">
+<section class="card preview-card">
+<div class="worktop"><h2 data-en="Screenshot preview">截图预览</h2><div class="stats" id="stats">等待导入</div></div>
+<p id="guide" class="help" style="margin:0 0 10px" data-en="Click or tap the image to add a cut line. Tap × to remove it. PDF follows the current cuts.">点击图片任意位置添加切割线，点击线上的 × 删除。PDF 导出以当前切割线为准。</p>
+<div class="preview-frame" id="frame"><div class="empty" id="empty"><div class="empty-graphic"><span></span><span></span><span></span><span></span><span></span><span></span></div><strong data-en="Import a long screenshot to begin">导入长截图，开始编辑</strong><span data-en="Your original image will not be overwritten.">原始图片保持完整，不会覆盖。</span></div><div id="sheet" class="sheet" hidden><img id="imagePreview" alt="长截图预览"><div id="lines"></div></div></div>
+</section>
+<section class="card pieces-card"><div class="worktop"><h2 data-en="Segments">切割结果</h2><span id="pieceCount" class="stats">0 个分段</span></div><div id="pieces" class="listgrid"><p class="help">导入后会显示每段尺寸。</p></div><p class="help" data-en="Select a segment to jump to it or export a lossless PNG. Preview shows the original; sharpening applies during export.">点击分段可跳转查看，并单独导出无损 PNG。预览展示原图，锐化仅在导出时应用。</p></section>
+</div>
+</main>
+<footer data-en="Images are processed in device memory only. Very large segments may exceed browser limits; use auto split. If lossless PDF compression is unavailable, select high-quality JPEG.">图片只在当前设备内存中处理。超大的图片分段可能受浏览器内存限制，建议优先使用自动分割；如果设备不支持无损 PDF 压缩，工具将明确提示改用高质量 JPEG。</footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const state={files:[],active:0,seg:0,busy:false,counter:0,lang:'zh'};
+try{const saved=localStorage.getItem('longshot-language');if(['zh','en','both'].includes(saved))state.lang=saved;}catch(e){}
+const tr=(zh,en)=>state.lang==='en'?en:state.lang==='both'?zh+' / '+en:zh;
+const defaultName=()=>state.lang==='en'?'HD-Screenshot':'高清长截图';
+const uiError=(zh,en)=>Object.assign(new Error(zh),{zh,en});
+const errorText=(e,l)=>e[l]||e.message||String(e);
+let lastStatus=['','',false],defaultFileName='高清长截图';
+function showStatus(){const [zh,en,err]=lastStatus;$('status').textContent=zh===en?zh:tr(zh,en);$('status').classList.toggle('error',err)}
+function applyLanguage(){
+ document.documentElement.lang=state.lang==='en'?'en':'zh-CN';
+ document.documentElement.dataset.language=state.lang;
+ document.title=tr('长截图 · 高清 PDF 工具','Long Screenshot · HD PDF');
+ document.querySelectorAll('[data-en]').forEach(el=>{if(!el.dataset.zh)el.dataset.zh=el.textContent;el.textContent=tr(el.dataset.zh,el.dataset.en)});
+ $('imagePreview').alt=tr('长截图预览','Long screenshot preview');
+ $('language').value=state.lang;
+ if($('outname').value===defaultFileName)$('outname').value=defaultName();
+ defaultFileName=defaultName();
+ updateSharp();showStatus();render();
+}
+$('language').onchange=()=>{state.lang=$('language').value;try{localStorage.setItem('longshot-language',state.lang)}catch(e){}applyLanguage()};
+const MAX_PIX=12000000,MAX_EDGE=16000,MIN_SEG=24;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+function current(){return state.files[state.active]}
+function message(zh='',en=zh,err=false){lastStatus=[zh,en,err];showStatus()}
+function reportError(e){message(errorText(e,'zh'),errorText(e,'en'),true)}
+function setBusy(b){state.busy=b;for(const id of ['fileInput','mode','ratio','height','smart','sharp','quality','outname'])$(id).disabled=b;updateControls();$('progress').hidden=!b}
+function updateControls(){const on=!!current()&&!state.busy;for(const id of ['auto','clear','pdf','png'])$(id).disabled=!on;$('height').disabled=state.busy||$('ratio').value!=='custom';$('fileInput').disabled=state.busy}
+function sortedCuts(f){return [...new Set(f.cuts.filter(x=>Number.isInteger(x)&&x>0&&x<f.h))].sort((a,b)=>a-b)}
+function segments(f){let ends=[0,...sortedCuts(f),f.h];return ends.slice(1).map((end,i)=>({start:ends[i],end,h:end-ends[i]}))}
+function maxSlice(f){return Math.max(1,Math.min(MAX_EDGE,Math.floor(MAX_PIX/f.w)))}
+function targetHeight(f){
+  if($('mode').value==='long')return f.h;
+  const v=$('ratio').value;
+  return Math.max(100,Math.round(v==='custom'?clamp(Number($('height').value)||2400,100,30000):v==='screen'?f.w*19.5/9:f.w*((841.89-24)/(595.28-24))));
+}
+// Find a low-detail horizontal row near the intended boundary. Limited sampling avoids large full-image canvases.
+function nearestQuietRow(f,y,range,low,high){
+ const start=Math.max(low,y-range),end=Math.min(high,y+range);
+ if(end-start<4)return y;
+ const c=document.createElement('canvas');c.width=Math.min(160,f.w);c.height=end-start+1;
+ const ctx=c.getContext('2d',{willReadFrequently:true});ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(f.img,0,start,f.w,c.height,0,0,c.width,c.height);
+ const d=ctx.getImageData(0,0,c.width,c.height).data, w=c.width;
+ const rows=[];
+ for(let r=0;r<c.height;r++){let sum=0,sq=0,edge=0,prev=0;for(let x=0;x<w;x++){let i=(r*w+x)*4,l=d[i]*.299+d[i+1]*.587+d[i+2]*.114;sum+=l;sq+=l*l;if(x)edge+=Math.abs(l-prev);prev=l}let mean=sum/w;rows.push(Math.sqrt(Math.max(0,sq/w-mean*mean))*.6+edge/w)}
+ let best=y,score=Infinity;for(let r=2;r<c.height-2;r++){let s=(rows[r-2]+rows[r-1]+rows[r]+rows[r+1]+rows[r+2])/5+Math.abs(start+r-y)/Math.max(1,range)*8;if(s<score){score=s;best=start+r}}
+ c.width=c.height=1;return best;
+}
+function autoCut(f){
+ const cap=maxSlice(f);let target=Math.min(targetHeight(f),cap),cuts=[],last=0;
+ if(f.w>MAX_EDGE||cap<MIN_SEG)throw uiError('图片宽度过大，请先在相册裁剪横向空白。','Image is too wide. Crop horizontal whitespace before importing.');
+ while(f.h-last>target){
+   let desired=last+target,range=Math.round(Math.min(target*.085,160));
+   // Do not move the boundary beyond the safe pixel limit.
+   let cut=desired;
+   if($('smart').checked&&$('mode').value!=='long')cut=nearestQuietRow(f,desired,range,last+Math.min(MIN_SEG,Math.floor(target/2)),Math.min(f.h-MIN_SEG,last+cap));
+   cut=clamp(Math.round(cut),last+1,Math.min(f.h-1,last+cap));
+   if(f.h-cut<MIN_SEG&&f.h-last<=cap)break;
+   cuts.push(cut);last=cut;
+   if(cuts.length>1500)throw uiError('预计分割段数过多，请增加分割高度。','Too many segments. Increase the split height.');
+ }
+ f.cuts=cuts;
+}
+function safeName(s){return (s||defaultName()).replace(/[\\/:*?"<>|\x00-\x1f]/g,'_').trim().replace(/\.(pdf|png)$/i,'')||defaultName()}
+function make(tag,cls,txt){let n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n}
+function renderFiles(){const list=$('filelist');list.replaceChildren();state.files.forEach((f,i)=>{
+ let row=make('div','filerow'+(i===state.active?' active':''));const name=make('button','filename',f.name);
+ name.title=f.name;name.append(make('small','',f.w+' × '+f.h+' px · '+tr(segments(f).length+' 段',segments(f).length+' segments')));name.onclick=()=>{if(state.busy)return;state.active=i;state.seg=0;render(true)};
+ row.append(name);
+ const buttons=[['↑',tr('上移','Move up'),()=>move(i,-1),i===0],['↓',tr('下移','Move down'),()=>move(i,1),i===state.files.length-1],['×',tr('删除这张图片','Remove image'),()=>remove(i),false]];
+ for(const [t,title,click,disabled] of buttons){let b=make('button','smallbtn',t);b.title=title;b.setAttribute('aria-label',title);b.disabled=disabled||state.busy;b.onclick=click;row.append(b)}
+ list.append(row);
+ })}
+function move(i,d){if(state.busy)return;let j=i+d;if(j<0||j>=state.files.length)return;[state.files[i],state.files[j]]=[state.files[j],state.files[i]];if(state.active===i)state.active=j;else if(state.active===j)state.active=i;render(false)}
+function remove(i){if(state.busy)return;URL.revokeObjectURL(state.files[i].url);state.files.splice(i,1);if(state.active>i)state.active--;state.active=clamp(state.active,0,Math.max(0,state.files.length-1));state.seg=0;render(true)}
+function render(resetScroll=false){
+ let f=current();renderFiles();updateControls();
+ $('sheet').hidden=!f;$('empty').hidden=!!f;
+ $('lines').replaceChildren();$('pieces').replaceChildren();
+ if(!f){$('stats').textContent=tr('等待导入','Awaiting images');$('pieceCount').textContent=tr('0 个分段','0 segments');$('pieces').append(make('p','help',tr('导入后会显示每段尺寸。','Segment dimensions will appear here.')));$('imagePreview').removeAttribute('src');return}
+ if($('imagePreview').getAttribute('src')!==f.url)$('imagePreview').src=f.url;
+ const cuts=sortedCuts(f), segs=segments(f);state.seg=clamp(state.seg,0,segs.length-1);
+ $('stats').textContent=f.w+' × '+f.h+' px · '+tr(segs.length+' 段',segs.length+' segments');$('pieceCount').textContent=tr(segs.length+' 个分段',segs.length+' segments');
+ for(const [i,y] of cuts.entries()){let el=make('div','cut');el.style.top=(y/f.h*100)+'%';el.dataset.active=String(i===state.seg-1);let b=make('button','','× '+y+' px');b.title=tr('删除此切割线','Remove this cut line');b.setAttribute('aria-label',tr('删除第 '+(i+1)+' 条切割线','Remove cut line '+(i+1)));b.disabled=state.busy;b.onclick=e=>{e.stopPropagation();if(state.busy)return;f.cuts=f.cuts.filter(c=>c!==y);render()};el.append(b);$('lines').append(el)}
+ let z=make('div','zone','1 / '+segs.length);$('lines').append(z);
+ for(const [i,s] of segs.entries()){let b=make('button','seg'+(i===state.seg?' active':''),tr('第 '+(i+1)+' 段','Segment '+(i+1)));b.append(make('span','',f.w+' × '+s.h+' px'));b.append(make('span','',s.start+'–'+s.end+' px'));b.onclick=()=>{if(state.busy)return;state.seg=i;render();const frame=$('frame'),sheet=$('sheet');frame.scrollTop=sheet.offsetTop+sheet.clientHeight*s.start/f.h-12};$('pieces').append(b)}
+ if(resetScroll)$('frame').scrollTop=0;
+}
+async function importFiles(files){
+ if(state.busy||!files.length)return;setBusy(true);message('正在读取图片…','Reading images…');let errors=[],n=0;
+ for(const file of files){let url=URL.createObjectURL(file);try{
+   const img=new Image();await new Promise((res,rej)=>{img.onload=res;img.onerror=()=>rej(uiError('无法解码','Could not decode image'));img.src=url});
+   const f={id:++state.counter,name:file.name||tr('截图','Screenshot'),url,img,w:img.naturalWidth,h:img.naturalHeight,cuts:[]};
+   if(!f.w||!f.h)throw uiError('无有效尺寸','Invalid image dimensions');
+   autoCut(f);state.files.push(f);n++;
+ }catch(e){URL.revokeObjectURL(url);errors.push({zh:file.name+'：'+errorText(e,'zh'),en:file.name+': '+errorText(e,'en')})}$('progress').value=Math.round((n+errors.length)/files.length*100)}
+ setBusy(false);if(n){state.active=state.files.length-n;state.seg=0;render(true)}
+ message('已导入 '+n+' 张图片'+(errors.length?'；'+errors.map(e=>e.zh).join('；'):''),'Imported '+n+' image(s)'+(errors.length?'; '+errors.map(e=>e.en).join('; '):''),!!errors.length);$('fileInput').value='';
+}
+$('fileInput').addEventListener('change',e=>importFiles([...e.target.files]));
+const drop=$('drop');drop.addEventListener('dragover',e=>{e.preventDefault();if(!state.busy)drop.classList.add('drag')});drop.addEventListener('dragleave',()=>drop.classList.remove('drag'));drop.addEventListener('drop',e=>{e.preventDefault();drop.classList.remove('drag');importFiles([...e.dataTransfer.files])});
+$('sheet').addEventListener('click',e=>{let f=current();if(!f||state.busy||e.target.closest('button'))return;let r=$('imagePreview').getBoundingClientRect();if(!r.height)return;let y=clamp(Math.round((e.clientY-r.top)/r.height*f.h),1,f.h-1);if([0,...f.cuts,f.h].some(v=>Math.abs(v-y)<MIN_SEG)){message('切割线距离现有边缘太近。','The cut is too close to an existing edge.',true);return}f.cuts.push(y);message('已添加切割线：'+y+' px','Cut line added at '+y+' px');render()});
+function autoAll(){if(state.busy)return;try{state.files.forEach(autoCut);state.seg=0;render();message('已按当前设置自动分割 '+state.files.length+' 张图片。','Automatically split '+state.files.length+' image(s) with the current settings.')}catch(e){reportError(e)}}
+$('auto').onclick=autoAll;$('clear').onclick=()=>{const f=current();if(!f||state.busy)return;f.cuts=[];state.seg=0;render();message('已清除当前图片的切割线。','All cut lines removed from the current image.')};
+$('mode').onchange=()=>{if(current())autoAll()};$('ratio').onchange=()=>{updateControls();if(current())autoAll()};$('height').onchange=()=>{if(current()&&$('ratio').value==='custom')autoAll()};$('smart').onchange=()=>{if(current())autoAll()};
+function updateSharp(){$('sharpVal').textContent=Number($('sharp').value)===0?tr('原图','Original'):$('sharp').value+'%'}
+$('sharp').oninput=updateSharp;
+function checkSize(f,h){if(f.w>MAX_EDGE||h>MAX_EDGE||f.w*h>MAX_PIX)throw uiError('此分段太长或像素过多，请再加切割线，或点击自动分割。','This segment is too large. Add more cut lines or use Auto split.')}
+function canvasFor(f,s){
+ checkSize(f,s.h);const c=document.createElement('canvas');c.width=f.w;c.height=s.h;const ctx=c.getContext('2d',{willReadFrequently:true});if(!ctx)throw uiError('浏览器无法创建图像画布','The browser could not create an image canvas');
+ ctx.fillStyle='white';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(f.img,0,s.start,f.w,s.h,0,0,f.w,s.h);
+ const amount=Number($('sharp').value)/100*.65;
+ if(amount){const im=ctx.getImageData(0,0,c.width,c.height),d=im.data,src=new Uint8ClampedArray(d),stride=c.width*4;
+  for(let y=1;y<c.height-1;y++)for(let x=1;x<c.width-1;x++){let i=y*stride+x*4;for(let k=0;k<3;k++){let j=i+k;d[j]=src[j]+amount*(4*src[j]-src[j-4]-src[j+4]-src[j-stride]-src[j+stride])}}
+  ctx.putImageData(im,0,0);
+ }
+ return c;
+}
+function download(blob,name){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.style.display='none';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)}
+const blobCanvas=(c,type,q)=>new Promise((res,rej)=>c.toBlob(b=>b?res(b):rej(uiError('图像编码失败','Image encoding failed')),type,q));
+function nextFrame(){return new Promise(resolve=>setTimeout(resolve,30))}
+async function exportPNG(){
+ const f=current();if(!f||state.busy)return;const s=segments(f)[state.seg];setBusy(true);render();message('正在生成 PNG…','Generating PNG…');$('progress').value=5;
+ let c;
+ try{await nextFrame();c=canvasFor(f,s);const blob=await blobCanvas(c,'image/png');$('progress').value=100;download(blob,safeName($('outname').value)+'-'+String(state.active+1).padStart(2,'0')+'-'+String(state.seg+1).padStart(2,'0')+'.png');message('PNG 已生成，尺寸 '+f.w+' × '+s.h+' px。','PNG generated: '+f.w+' × '+s.h+' px.')}
+ catch(e){reportError(e)}finally{if(c)c.width=c.height=1;setBusy(false);render()}
+}
+// Minimal standards-compatible PDF writer: no dependencies, no network. Images are embedded at their native pixel dimensions.
+const encoder=new TextEncoder();
+class PDF {
+ constructor(){this.parts=[];this.length=0;this.offsets=[0];this.add('%PDF-1.4\n');this.add(new Uint8Array([37,226,227,207,211,10]))}
+ add(v){let a=typeof v==='string'?encoder.encode(v):v;this.parts.push(a);this.length+=a.length}
+ obj(id,content){this.offsets[id]=this.length;this.add(id+' 0 obj\n');this.add(content);this.add('\nendobj\n')}
+ stream(id,dict,data){this.offsets[id]=this.length;this.add(id+' 0 obj\n<< '+dict+' /Length '+data.length+' >>\nstream\n');this.add(data);this.add('\nendstream\nendobj\n')}
+ finish(){const xref=this.length,n=this.offsets.length;this.add('xref\n0 '+n+'\n0000000000 65535 f \n');for(let i=1;i<n;i++)this.add(String(this.offsets[i]).padStart(10,'0')+' 00000 n \n');this.add('trailer\n<< /Size '+n+' /Root 1 0 R >>\nstartxref\n'+xref+'\n%%EOF\n');return new Blob(this.parts,{type:'application/pdf'})}
+}
+async function encodePixels(c,lossless){
+ if(lossless&&typeof CompressionStream!=='undefined'){
+  const ctx=c.getContext('2d',{willReadFrequently:true}),rgba=ctx.getImageData(0,0,c.width,c.height).data,rgb=new Uint8Array(c.width*c.height*3);
+  for(let i=0,j=0;i<rgba.length;i+=4,j+=3){rgb[j]=rgba[i];rgb[j+1]=rgba[i+1];rgb[j+2]=rgba[i+2]}
+  const compressed=await new Response(new Blob([rgb]).stream().pipeThrough(new CompressionStream('deflate'))).arrayBuffer();
+  return {data:new Uint8Array(compressed),filter:'/FlateDecode'}
+ }else{const b=await blobCanvas(c,'image/jpeg',.98);return {data:new Uint8Array(await b.arrayBuffer()),filter:'/DCTDecode'}}
+}
+function pageGeometry(w,h,mode){
+ if(mode==='a4'){let pw=595.28,ph=841.89,m=12,scale=Math.min((pw-2*m)/w,(ph-2*m)/h);let dw=w*scale,dh=h*scale;return {pw,ph,dw,dh,x:(pw-dw)/2,y:ph-m-dh}}
+ let scale=Math.min(595.28/w,14000/h,14000/w);let pw=w*scale,ph=h*scale;return {pw,ph,dw:pw,dh:ph,x:0,y:0};
+}
+const fmt=n=>Number(n.toFixed(5)).toString();
+async function exportPDF(){
+ if(!state.files.length||state.busy)return;
+ const all=state.files.flatMap(f=>segments(f).map(s=>({f,s})));
+ try{all.forEach(({f,s})=>checkSize(f,s.h))}catch(e){reportError(e);return}
+ let lossless=$('quality').value==='lossless';
+ if(lossless&&typeof CompressionStream==='undefined'){message('此浏览器不支持无损 PDF 压缩，请选择高质量 JPEG，或使用较新的浏览器。','This browser does not support lossless PDF compression. Select high-quality JPEG or use a newer browser.',true);return}
+ const mode=$('mode').value,name=safeName($('outname').value),pdf=new PDF();setBusy(true);render();$('progress').value=0;
+ let c;
+ try{
+   pdf.obj(1,'<< /Type /Catalog /Pages 2 0 R >>');
+   const kids=all.map((_,i)=>(3+i*3)+' 0 R').join(' ');
+   pdf.obj(2,'<< /Type /Pages /Count '+all.length+' /Kids [ '+kids+' ] >>');
+   for(let i=0;i<all.length;i++){
+    const {f,s}=all[i],pageId=3+i*3,imgId=pageId+1,contentId=pageId+2;
+    message('正在导出第 '+(i+1)+' / '+all.length+' 页…','Exporting page '+(i+1)+' / '+all.length+'…');await nextFrame();
+    c=canvasFor(f,s);const encoded=await encodePixels(c,lossless);c.width=c.height=1;c=null;
+    const g=pageGeometry(f.w,s.h,mode);
+    pdf.obj(pageId,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+fmt(g.pw)+' '+fmt(g.ph)+'] /Resources << /XObject << /Im0 '+imgId+' 0 R >> >> /Contents '+contentId+' 0 R >>');
+    pdf.stream(imgId,'/Type /XObject /Subtype /Image /Width '+f.w+' /Height '+s.h+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter '+encoded.filter,encoded.data);
+    const cmd=encoder.encode('q\n'+fmt(g.dw)+' 0 0 '+fmt(g.dh)+' '+fmt(g.x)+' '+fmt(g.y)+' cm\n/Im0 Do\nQ\n');pdf.stream(contentId,'',cmd);
+    $('progress').value=Math.round((i+1)/all.length*100);
+   }
+   const blob=pdf.finish();download(blob,name+'.pdf');message('PDF 已生成 · '+all.length+' 页 · '+(blob.size/1048576).toFixed(2)+' MB'+(lossless?' · 无损编码':' · 高质量 JPEG'),'PDF generated · '+all.length+' page(s) · '+(blob.size/1048576).toFixed(2)+' MB'+(lossless?' · Lossless':' · High-quality JPEG'));
+ }catch(e){message('导出失败：'+errorText(e,'zh')+'。可尝试缩短分段或改选 JPEG。','Export failed: '+errorText(e,'en')+'. Try shorter segments or choose JPEG.',true)}finally{if(c)c.width=c.height=1;setBusy(false);render()}
+}
+$('png').onclick=exportPNG;$('pdf').onclick=exportPDF;
+applyLanguage();
+</script>
+</body></html>
